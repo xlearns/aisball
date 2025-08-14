@@ -97,6 +97,9 @@ importers:
       '@aisball/is':
         specifier: workspace:*
         version: link:../is
+      '@aisball/network':
+        specifier: workspace:*
+        version: link:../network
       axios:
         specifier: ^1.11.0
         version: 1.11.0

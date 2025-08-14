@@ -1,9 +1,11 @@
 {
   "name": "@aisball/upload",
-  "version": "0.0.3",
-  "main": "dist/upload.cjs.js",
-  "module": "dist/upload.esm.js",
+  "version": "0.0.3--bate",
+  "main": "index.js",
+  "module": "dist/upload.esm-bundler.js",
   "types": "dist/upload.d.ts",
+  "unpkg": "dist/upload.global.js",
+  "jsdelivr": "dist/upload.global.js",
   "files": [
     "index.js",
     "dist"
@@ -16,8 +18,8 @@
         "development": "./dist/upload.cjs.js",
         "default": "./index.js"
       },
-      "module": "./dist/upload.esm.js",
-      "import": "./dist/upload.esm.js",
+      "module": "./dist/upload.esm-bundler.js",
+      "import": "./dist/upload.esm-bundler.js",
       "require": "./index.js"
     },
     "./*": "./*"
@@ -26,7 +28,8 @@
     "name": "AisballUpload",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
+      "esm-browser",
       "cjs"
     ]
   },
@@ -37,6 +40,7 @@
   "dependencies": {
     "@aisball/core": "workspace:*",
     "@aisball/is": "workspace:*",
+    "@aisball/network": "workspace:*",
     "axios": "^1.11.0"
   }
 }

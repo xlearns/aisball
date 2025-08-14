@@ -1,9 +1,11 @@
 {
   "name": "@aisball/<%= packageName %>",
   "version": "0.0.1",
-  "main": "dist/<%= packageName %>.cjs.js",
-  "module": "dist/<%= packageName %>.esm.js",
+  "main": "index.js",
+  "module": "dist/<%= packageName %>.esm-bundler.js",
   "types": "dist/<%= packageName %>.d.ts",
+  "unpkg": "dist/<%= packageName %>.global.js",
+  "jsdelivr": "dist/<%= packageName %>.global.js",
   "files": [
     "index.js",
     "dist"
@@ -16,8 +18,8 @@
         "development": "./dist/<%= packageName %>.cjs.js",
         "default": "./index.js"
       },
-      "module": "./dist/<%= packageName %>.esm.js",
-      "import": "./dist/<%= packageName %>.esm.js",
+      "module": "./dist/<%= packageName %>.esm-bundler.js",
+      "import": "./dist/<%= packageName %>.esm-bundler.js",
       "require": "./index.js"
     },
     "./*": "./*"
@@ -25,7 +27,7 @@
   "buildOptions": {
     "name": "Aisball<%= capitalizedName %>",
     "compat": true,
-    "formats": ["esm", "cjs"]
+    "formats": ["esm-bundler","cjs"]
   },
   "keywords": [],
   "author": "snowball",

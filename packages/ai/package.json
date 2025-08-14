@@ -1,6 +1,6 @@
 {
   "name": "@aisball/ai",
-  "version": "0.0.3",
+  "version": "0.0.3--bate",
   "main": "dist/ai.cjs.js",
   "module": "dist/ai.esm.js",
   "types": "dist/ai.d.ts",
@@ -26,7 +26,8 @@
     "name": "AisballAi",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
+      "esm-browser",
       "cjs"
     ]
   },

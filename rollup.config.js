@@ -24,39 +24,69 @@ const resolve = p => path.resolve(packageDir, p)
 const pkg = require(resolve('package.json'))
 const name = pkg.name.split('/').pop() || path.basename(packageDir)
 
+const packageOptions = pkg.buildOptions || {}
+
 // 输出格式配置
 const outputFormats = {
-  esm: {
-    file: resolve(`dist/${name}.esm.js`),
+  'esm-bundler': {
+    file: resolve(`dist/${name}.esm-bundler.js`),
+    format: 'es',
+  },
+  'esm-browser': {
+    file: resolve(`dist/${name}.esm-browser.js`),
     format: 'es',
   },
   cjs: {
     file: resolve(`dist/${name}.cjs.js`),
     format: 'cjs',
   },
+  global: {
+    file: resolve(`dist/${name}.global.js`),
+    format: 'iife',
+    name: packageOptions?.name,
+  },
+  // runtime-only builds, for main "vue" package only
+  'esm-bundler-runtime': {
+    file: resolve(`dist/${name}.runtime.esm-bundler.js`),
+    format: 'es',
+  },
+  'esm-browser-runtime': {
+    file: resolve(`dist/${name}.runtime.esm-browser.js`),
+    format: 'es',
+  },
+  'global-runtime': {
+    file: resolve(`dist/${name}.runtime.global.js`),
+    format: 'iife',
+  },
 }
 
-// 解析要构建的格式
-const inlineFormats = process.env.FORMATS?.split(',') || []
-const packageFormats = inlineFormats.length
-  ? inlineFormats.filter(f => outputFormats[f])
-  : ['esm', 'cjs'] // 默认构建格式
+const defaultFormats = ['esm-bundler', 'cjs']
+
+const inlineFormats = process.env.FORMATS && process.env.FORMATS.split(',')
+
+const packageFormats = inlineFormats || packageOptions.formats || defaultFormats
 
 // 创建基础配置
 function createConfig(format) {
+  // const isGlobalBuild = /global/.test(format)
+  // const isBrowserESMBuild = /esm-browser/.test(format)
+
   const output = outputFormats[format]
   if (!output) {
     console.error(`不支持的格式: ${format}`)
     process.exit(1)
   }
 
-  return {
-    input: resolve('src/index.ts'), // 固定入口文件
-    external: [
-      // 外部化所有依赖
+  function resolveExternal() {
+    return [
       ...Object.keys(pkg.dependencies || {}),
       ...Object.keys(pkg.peerDependencies || {}),
-    ],
+    ]
+  }
+
+  return {
+    input: resolve('src/index.ts'), // 固定入口文件
+    external: resolveExternal(),
     watch: {
       clearScreen: false,
       cache: false,

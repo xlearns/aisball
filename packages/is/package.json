@@ -1,9 +1,11 @@
 {
   "name": "@aisball/is",
-  "version": "0.0.3",
-  "main": "dist/is.cjs.js",
-  "module": "dist/is.esm.js",
+  "version": "0.0.3--bate",
+  "main": "index.js",
+  "module": "dist/is.esm-bundler.js",
   "types": "dist/is.d.ts",
+  "unpkg": "dist/is.global.js",
+  "jsdelivr": "dist/is.global.js",
   "files": [
     "index.js",
     "dist"
@@ -16,8 +18,8 @@
         "development": "./dist/is.cjs.js",
         "default": "./index.js"
       },
-      "module": "./dist/is.esm.js",
-      "import": "./dist/is.esm.js",
+      "module": "./dist/is.esm-bundler.js",
+      "import": "./dist/is.esm-bundler.js",
       "require": "./index.js"
     },
     "./*": "./*"
@@ -26,7 +28,8 @@
     "name": "AisballIs",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
+      "esm-browser",
       "cjs"
     ]
   },

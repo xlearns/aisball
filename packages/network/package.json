@@ -1,9 +1,11 @@
 {
   "name": "@aisball/network",
-  "version": "0.0.3",
-  "main": "dist/network.cjs.js",
-  "module": "dist/network.esm.js",
+  "version": "0.0.3--bate",
+  "main": "index.js",
+  "module": "dist/network.esm-bundler.js",
   "types": "dist/network.d.ts",
+  "unpkg": "dist/network.global.js",
+  "jsdelivr": "dist/network.global.js",
   "files": [
     "index.js",
     "dist"
@@ -16,8 +18,8 @@
         "development": "./dist/network.cjs.js",
         "default": "./index.js"
       },
-      "module": "./dist/network.esm.js",
-      "import": "./dist/network.esm.js",
+      "module": "./dist/network.esm-bundler.js",
+      "import": "./dist/network.esm-bundler.js",
       "require": "./index.js"
     },
     "./*": "./*"
@@ -26,7 +28,8 @@
     "name": "AisballNetwork",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
+      "esm-browser",
       "cjs"
     ]
   },

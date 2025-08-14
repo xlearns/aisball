@@ -10,6 +10,7 @@
     "publish": " pnpm publish -r --access public",
     "build:all": "npm run build -- -t",
     "build": "npm run format && node scripts/build.js",
+    "build:order": "pnpm build:all core && pnpm build:all is && pnpm build:all ai && pnpm build:all dom && pnpm build:all node && pnpm build:all network && pnpm build:all upload",
     "build-dts": "tsc -p tsconfig.build.json --noCheck && rollup -c rollup.dts.config.js",
     "clean": "rimraf --glob packages/*/dist temp .eslintcache packages/*/node_modules",
     "create-module": "node scripts/create.js",

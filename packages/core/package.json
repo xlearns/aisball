@@ -1,9 +1,11 @@
 {
   "name": "@aisball/core",
-  "version": "0.0.5",
-  "main": "dist/core.cjs.js",
-  "module": "dist/core.esm.js",
+  "version": "0.0.5--bate",
+  "main": "index.js",
+  "module": "dist/core.esm-bundler.js",
   "types": "dist/core.d.ts",
+  "unpkg": "dist/core.global.js",
+  "jsdelivr": "dist/core.global.js",
   "files": [
     "index.js",
     "dist"
@@ -12,12 +14,12 @@
     ".": {
       "types": "./dist/core.d.ts",
       "node": {
-        "production": "./dist/core.prod.js",
+        "production": "./dist/core.cjs.prod.js",
         "development": "./dist/core.cjs.js",
         "default": "./index.js"
       },
-      "module": "./dist/core.esm.js",
-      "import": "./dist/core.esm.js",
+      "module": "./dist/core.esm-bundler.js",
+      "import": "./dist/core.esm-bundler.js",
       "require": "./index.js"
     },
     "./*": "./*"
@@ -26,7 +28,8 @@
     "name": "AisballCore",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
+      "esm-browser",
       "cjs"
     ]
   },

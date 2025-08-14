@@ -1,9 +1,11 @@
 {
   "name": "@aisball/dom",
-  "version": "0.0.2",
-  "main": "dist/dom.cjs.js",
-  "module": "dist/dom.esm.js",
+  "version": "0.0.2--bate",
+  "main": "index.js",
+  "module": "dist/dom.esm-bundler.js",
   "types": "dist/dom.d.ts",
+  "unpkg": "dist/dom.global.js",
+  "jsdelivr": "dist/dom.global.js",
   "files": [
     "index.js",
     "dist"
@@ -16,8 +18,8 @@
         "development": "./dist/dom.cjs.js",
         "default": "./index.js"
       },
-      "module": "./dist/dom.esm.js",
-      "import": "./dist/dom.esm.js",
+      "module": "./dist/dom.esm-bundler.js",
+      "import": "./dist/dom.esm-bundler.js",
       "require": "./index.js"
     },
     "./*": "./*"
@@ -26,7 +28,8 @@
     "name": "AisballDom",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
+      "esm-browser",
       "cjs"
     ]
   },

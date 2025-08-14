@@ -1,8 +1,8 @@
 {
   "name": "@aisball/node",
-  "version": "0.0.4",
-  "main": "dist/node.cjs.js",
-  "module": "dist/node.esm.js",
+  "version": "0.0.4--bate",
+  "main": "index.js",
+  "module": "dist/node.esm-bundler.js",
   "types": "dist/node.d.ts",
   "files": [
     "index.js",
@@ -12,7 +12,7 @@
     ".": {
       "types": "./dist/node.d.ts",
       "node": {
-        "production": "./dist/node.prod.js",
+        "production": "./dist/node.cjs.prod.js",
         "development": "./dist/node.cjs.js",
         "default": "./index.js"
       },
@@ -26,7 +26,7 @@
     "name": "AisballNode",
     "compat": true,
     "formats": [
-      "esm",
+      "esm-bundler",
       "cjs"
     ]
   },
