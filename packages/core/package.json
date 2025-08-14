@@ -1,0 +1,37 @@
+{
+  "name": "@aisball/core",
+  "version": "0.0.5",
+  "main": "dist/core.cjs.js",
+  "module": "dist/core.esm.js",
+  "types": "dist/core.d.ts",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/core.d.ts",
+      "node": {
+        "production": "./dist/core.prod.js",
+        "development": "./dist/core.cjs.js",
+        "default": "./index.js"
+      },
+      "module": "./dist/core.esm.js",
+      "import": "./dist/core.esm.js",
+      "require": "./index.js"
+    },
+    "./*": "./*"
+  },
+  "buildOptions": {
+    "name": "AisballCore",
+    "compat": true,
+    "formats": [
+      "esm",
+      "cjs"
+    ]
+  },
+  "keywords": [],
+  "author": "snowball",
+  "license": "ISC",
+  "description": ""
+}

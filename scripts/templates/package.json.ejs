@@ -1,0 +1,34 @@
+{
+  "name": "@aisball/<%= packageName %>",
+  "version": "0.0.1",
+  "main": "dist/<%= packageName %>.cjs.js",
+  "module": "dist/<%= packageName %>.esm.js",
+  "types": "dist/<%= packageName %>.d.ts",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/<%= packageName %>.d.ts",
+      "node": {
+        "production": "./dist/<%= packageName %>.cjs.prod.js",
+        "development": "./dist/<%= packageName %>.cjs.js",
+        "default": "./index.js"
+      },
+      "module": "./dist/<%= packageName %>.esm.js",
+      "import": "./dist/<%= packageName %>.esm.js",
+      "require": "./index.js"
+    },
+    "./*": "./*"
+  },
+  "buildOptions": {
+    "name": "Aisball<%= capitalizedName %>",
+    "compat": true,
+    "formats": ["esm", "cjs"]
+  },
+  "keywords": [],
+  "author": "snowball",
+  "license": "ISC",
+  "description": ""
+}

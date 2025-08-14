@@ -1,0 +1,53 @@
+{
+  "name": "aisball",
+  "version": "0.0.1",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write --cache .",
+    "format-check": "prettier --check --cache .",
+    "test": "vitest",
+    "publish": " pnpm publish -r --access public",
+    "build:all": "npm run build -- -t",
+    "build": "npm run format && node scripts/build.js",
+    "build-dts": "tsc -p tsconfig.build.json --noCheck && rollup -c rollup.dts.config.js",
+    "clean": "rimraf --glob packages/*/dist temp .eslintcache packages/*/node_modules",
+    "create-module": "node scripts/create.js",
+    "preinstall": "npx only-allow pnpm"
+  },
+  "lint-staged": {
+    "*.{js,json}": [
+      "prettier --write"
+    ],
+    "*.ts?(x)": [
+      "prettier --parser=typescript --write"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "devDependencies": {
+    "@aisball/ai": "^0.0.2",
+    "@aisball/core": "^0.0.2",
+    "@aisball/node": "^0.0.2",
+    "@babel/parser": "^7.28.0",
+    "@rollup/plugin-alias": "^5.1.1",
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@types/node": "^24.2.1",
+    "ejs": "^3.1.10",
+    "madge": "^8.0.0",
+    "magic-string": "^0.30.17",
+    "picocolors": "^1.1.1",
+    "prettier": "3.5.3",
+    "rimraf": "^6.0.1",
+    "rollup": "^4.46.2",
+    "rollup-plugin-dts": "^6.2.1",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "typescript": "^5.9.2",
+    "vitest": "^3.1.4"
+  }
+}

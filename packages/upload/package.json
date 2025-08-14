@@ -1,0 +1,42 @@
+{
+  "name": "@aisball/upload",
+  "version": "0.0.3",
+  "main": "dist/upload.cjs.js",
+  "module": "dist/upload.esm.js",
+  "types": "dist/upload.d.ts",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/upload.d.ts",
+      "node": {
+        "production": "./dist/upload.cjs.prod.js",
+        "development": "./dist/upload.cjs.js",
+        "default": "./index.js"
+      },
+      "module": "./dist/upload.esm.js",
+      "import": "./dist/upload.esm.js",
+      "require": "./index.js"
+    },
+    "./*": "./*"
+  },
+  "buildOptions": {
+    "name": "AisballUpload",
+    "compat": true,
+    "formats": [
+      "esm",
+      "cjs"
+    ]
+  },
+  "keywords": [],
+  "author": "snowball",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@aisball/core": "^0.0.3",
+    "@aisball/is": "^0.0.1",
+    "axios": "^1.11.0"
+  }
+}

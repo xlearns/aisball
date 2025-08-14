@@ -1,0 +1,37 @@
+{
+  "name": "@aisball/ai",
+  "version": "0.0.3",
+  "main": "dist/ai.cjs.js",
+  "module": "dist/ai.esm.js",
+  "types": "dist/ai.d.ts",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/ai.d.ts",
+      "node": {
+        "production": "./dist/ai.cjs.prod.js",
+        "development": "./dist/ai.cjs.js",
+        "default": "./index.js"
+      },
+      "module": "./dist/ai.esm.js",
+      "import": "./dist/ai.esm.js",
+      "require": "./index.js"
+    },
+    "./*": "./*"
+  },
+  "buildOptions": {
+    "name": "AisballAi",
+    "compat": true,
+    "formats": [
+      "esm",
+      "cjs"
+    ]
+  },
+  "keywords": [],
+  "author": "snowball",
+  "license": "ISC",
+  "description": ""
+}

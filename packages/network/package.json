@@ -1,0 +1,42 @@
+{
+  "name": "@aisball/network",
+  "version": "0.0.3",
+  "main": "dist/network.cjs.js",
+  "module": "dist/network.esm.js",
+  "types": "dist/network.d.ts",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/network.d.ts",
+      "node": {
+        "production": "./dist/network.cjs.prod.js",
+        "development": "./dist/network.cjs.js",
+        "default": "./index.js"
+      },
+      "module": "./dist/network.esm.js",
+      "import": "./dist/network.esm.js",
+      "require": "./index.js"
+    },
+    "./*": "./*"
+  },
+  "buildOptions": {
+    "name": "AisballNetwork",
+    "compat": true,
+    "formats": [
+      "esm",
+      "cjs"
+    ]
+  },
+  "keywords": [],
+  "author": "snowball",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@aisball/core": "workspace:*",
+    "@aisball/is": "workspace:*",
+    "axios": "^1.11.0"
+  }
+}

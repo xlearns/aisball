@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "stripInternal": true,
+    "composite": false
+  },
+  "include": [
+    "packages/core/src",
+    "packages/is/src",
+    "packages/node/src",
+    "packages/ai/src",
+    "packages/dom/src",
+    "packages/network/src",
+    "packages/upload/src"
+  ]
+}

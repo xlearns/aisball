@@ -1,0 +1,37 @@
+{
+  "name": "@aisball/node",
+  "version": "0.0.4",
+  "main": "dist/node.cjs.js",
+  "module": "dist/node.esm.js",
+  "types": "dist/node.d.ts",
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/node.d.ts",
+      "node": {
+        "production": "./dist/node.prod.js",
+        "development": "./dist/node.cjs.js",
+        "default": "./index.js"
+      },
+      "module": "./dist/node.esm.js",
+      "import": "./dist/node.esm.js",
+      "require": "./index.js"
+    },
+    "./*": "./*"
+  },
+  "buildOptions": {
+    "name": "AisballNode",
+    "compat": true,
+    "formats": [
+      "esm",
+      "cjs"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
