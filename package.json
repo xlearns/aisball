@@ -29,9 +29,7 @@
   "private": true,
   "packageManager": "pnpm@10.13.1",
   "devDependencies": {
-    "@aisball/ai": "^0.0.2",
-    "@aisball/core": "^0.0.2",
-    "@aisball/node": "^0.0.2",
+    "@aisball/node": "^0.0.4",
     "@babel/parser": "^7.28.0",
     "@rollup/plugin-alias": "^5.1.1",
     "@rollup/plugin-commonjs": "^28.0.6",

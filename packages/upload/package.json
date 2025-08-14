@@ -35,8 +35,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@aisball/core": "^0.0.3",
-    "@aisball/is": "^0.0.1",
+    "@aisball/core": "workspace:*",
+    "@aisball/is": "workspace:*",
     "axios": "^1.11.0"
   }
 }

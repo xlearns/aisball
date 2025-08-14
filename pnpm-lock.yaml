@@ -8,15 +8,9 @@ importers:
 
   .:
     devDependencies:
-      '@aisball/ai':
-        specifier: ^0.0.2
-        version: 0.0.2
-      '@aisball/core':
-        specifier: ^0.0.2
-        version: 0.0.2
       '@aisball/node':
-        specifier: ^0.0.2
-        version: 0.0.2
+        specifier: ^0.0.4
+        version: 0.0.4
       '@babel/parser':
         specifier: ^7.28.0
         version: 7.28.0
@@ -98,31 +92,19 @@ importers:
   packages/upload:
     dependencies:
       '@aisball/core':
-        specifier: ^0.0.3
-        version: 0.0.3
+        specifier: workspace:*
+        version: link:../core
       '@aisball/is':
-        specifier: ^0.0.1
-        version: 0.0.1
+        specifier: workspace:*
+        version: link:../is
       axios:
         specifier: ^1.11.0
         version: 1.11.0
 
 packages:
 
-  '@aisball/ai@0.0.2':
-    resolution: {integrity: sha512-87Iw/4/lveeywJ3i5lbP+4JrBGUidhdXJc7rtRt8t739F0XRC/L1CalLI8UuUKlYMoURBDaGYsMHEDgz6v0AEw==}
-
-  '@aisball/core@0.0.2':
-    resolution: {integrity: sha512-e7q8Ew76t6I4DtczSDVMEDKTJafmjlSp5Yhc+jQuEcu7tr7JbjMNcOxvwc8XDLca5Uc4jH/CNvNGpR3P+rgT0g==}
-
-  '@aisball/core@0.0.3':
-    resolution: {integrity: sha512-HQZHT0J88qLDkOwa8prZ++IP6wnL7vjGOXPHQW4eVvCqq+C79AOfz+a3ow67Q66dZ2QtTah5+WQydonBFiktCw==}
-
-  '@aisball/is@0.0.1':
-    resolution: {integrity: sha512-32uGz/vsQej2uiUHocHgQq9aOGI38EshtjoT5xx20Langv995qiePv8fT/5QURX9cao7IQNvA2h3/O6CrA9p7g==}
-
-  '@aisball/node@0.0.2':
-    resolution: {integrity: sha512-6Wtj8pyEY2e1WviNTaMDGZh2xKQaC6fD0lawFfxx4MV6rjVkuYi3EaUw1JIp8oS7h7pCHj0JMtfEhi6HuzMVfg==}
+  '@aisball/node@0.0.4':
+    resolution: {integrity: sha512-ZStmrFOTSM0AxkTsxfQk5h0tcqM8HBs3467iatneTTtwieFFeg+wttNeZukQ8WWcn5CgbUWW0ljCcxKrBN7GjQ==}
 
   '@babel/code-frame@7.27.1':
     resolution: {integrity: sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg==}
@@ -1549,15 +1531,7 @@ packages:
 
 snapshots:
 
-  '@aisball/ai@0.0.2': {}
-
-  '@aisball/core@0.0.2': {}
-
-  '@aisball/core@0.0.3': {}
-
-  '@aisball/is@0.0.1': {}
-
-  '@aisball/node@0.0.2': {}
+  '@aisball/node@0.0.4': {}
 
   '@babel/code-frame@7.27.1':
     dependencies:
